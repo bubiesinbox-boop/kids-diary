@@ -39,7 +39,19 @@ const PROMPTS = [
   { emoji: "🔮", text: "Something you want to remember about who they are right now…" },
   { emoji: "👟", text: "Where you went together, even somewhere small…" },
   { emoji: "🎨", text: "Something they made, drew, built, or imagined…" },
-  { emoji: "💬", text: "A question they asked that made you think…" }
+  { emoji: "💬", text: "A question they asked that made you think…" },
+  { emoji: "🎻", text: "Violin today — a song, a practice moment, or how she played…" },
+  { emoji: "🌉", text: "Bridge day — what he built, and how it went…" },
+  { emoji: "🎮", text: "A game he played, and who he played with…" },
+  { emoji: "🏫", text: "Co-op day — friends, classes, or a moment from today…" },
+  { emoji: "📚", text: "Something from schoolwork today — proud, funny, or hard…" },
+  { emoji: "🎄", text: "A holiday moment to keep…" },
+  { emoji: "🇵🇪", text: "Un momento en español que quiero guardar…" },
+  { emoji: "💬", text: "Algo gracioso que dijeron hoy…" },
+  { emoji: "💛", text: "Algo lindo que hicieron por alguien…" },
+  { emoji: "🌟", text: "Un momento de hoy que no quiero olvidar…" },
+  { emoji: "👨‍👩‍👧‍👦", text: "All of us together — what we did, even something small…" },
+  { emoji: "🙏", text: "Something I am grateful for about them today…" }
 ];
 
 function defaultSettings() {
