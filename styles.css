@@ -47,31 +47,109 @@ h1,h2,h3{font-family:var(--font-head);margin:0}
 .prompt-card p{margin:4px 0 10px;color:#6d5340}
 .prompt-actions{display:flex;gap:8px;flex-wrap:wrap}
 
-/* Bookshelf */
-.shelf-label{font-size:24px;margin:20px 0 4px}
+/* Bookshelf — big patterned notebooks on wooden shelves */
+.shelf-label{font-size:28px;margin:24px 0 10px}
 .shelf{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:18px;
-  padding:22px 18px 14px;border-radius:var(--radius);
-  background:linear-gradient(#fff8ef,#fdeedd);
-  border-bottom:14px solid #d9a878;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:52px 30px;
+  padding:34px 34px 44px;border-radius:22px;isolation:isolate;
+  background:
+    radial-gradient(rgba(226,96,127,.10) 2px,transparent 2.5px),
+    linear-gradient(#fff6ec,#fdeeda);
+  background-size:34px 34px,100% 100%;
+  border:12px solid #c98f5f;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.65),inset 0 18px 30px rgba(160,102,58,.16),var(--shadow);
 }
 .notebook{
-  border:none;border-radius:8px 14px 14px 8px;min-height:188px;padding:16px 12px 12px 24px;
-  text-align:left;position:relative;color:#4a3428;box-shadow:4px 6px 14px rgba(122,72,50,.22);
-  display:flex;flex-direction:column;gap:6px;transition:transform .15s;
+  border:none;border-radius:10px 20px 20px 10px;aspect-ratio:3/4.1;min-height:280px;
+  padding:34px 18px 24px 44px;text-align:center;position:relative;isolation:isolate;
+  color:#4a3428;box-shadow:7px 10px 20px rgba(122,72,50,.28),inset -8px 0 14px rgba(255,255,255,.35),inset 0 -10px 18px rgba(122,72,50,.12);
+  display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .18s;
 }
-.notebook:hover{transform:translateY(-4px) rotate(-.5deg)}
-.notebook::before{
-  content:"";position:absolute;left:8px;top:0;bottom:0;width:6px;border-radius:3px;
-  background:repeating-linear-gradient(#fff 0 10px,transparent 10px 26px);opacity:.85;
+.notebook:nth-child(odd){transform:rotate(-1deg)}
+.notebook:nth-child(even){transform:rotate(1deg)}
+.notebook:hover,.notebook:focus-visible{transform:translateY(-7px) rotate(0);outline:3px solid rgba(255,255,255,.9);outline-offset:3px}
+.notebook::after{ /* wooden shelf plank under each row (segments join up) */
+  content:"";position:absolute;left:-44px;right:-44px;bottom:-30px;height:20px;z-index:-1;
+  border-radius:5px;
+  background:
+    repeating-linear-gradient(90deg,rgba(120,72,36,.16) 0 2px,transparent 2px 72px),
+    linear-gradient(#e2aa72,#c98a52 55%,#a96f3d);
+  box-shadow:0 12px 16px rgba(122,72,50,.32),inset 0 3px 0 rgba(255,240,214,.8);
 }
-.notebook .nb-emoji{font-size:30px}
-.notebook .nb-name{font-family:var(--font-head);font-size:24px;line-height:1.1}
-.notebook .nb-count{font-size:13px;color:rgba(74,52,40,.75);margin-top:auto}
+.nb-spine{ /* spiral binding down the left edge */
+  position:absolute;left:0;top:0;bottom:0;width:34px;border-radius:10px 0 0 10px;pointer-events:none;
+  background:
+    radial-gradient(circle at 17px 24px,#fffaf2 0 5px,#b98a63 5.5px 8px,transparent 8.5px),
+    linear-gradient(90deg,rgba(74,52,40,.20),rgba(255,255,255,.28) 55%,rgba(74,52,40,.10));
+  background-size:34px 46px,100% 100%;background-repeat:repeat-y,no-repeat;
+}
+.nb-sticker{
+  position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:25px;line-height:1;
+  background:rgba(255,255,255,.94);border:2px dashed rgba(226,96,127,.45);
+  box-shadow:0 5px 12px rgba(122,72,50,.24);pointer-events:none;
+}
+.sticker-1{top:16px;right:16px;transform:rotate(10deg)}
+.sticker-2{top:78px;right:12px;width:40px;height:40px;font-size:21px;transform:rotate(-9deg)}
+.sticker-3{bottom:66px;right:16px;width:42px;height:42px;font-size:22px;transform:rotate(7deg)}
+.nb-label{
+  position:relative;margin-top:34px;width:min(88%,230px);padding:20px 12px 16px;
+  background:rgba(255,250,242,.96);border-radius:14px;transform:rotate(-1.5deg);
+  box-shadow:0 7px 16px rgba(122,72,50,.20);display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.nb-label::before{ /* washi tape on the label */
+  content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;
+  transform:translateX(-50%) rotate(-3deg);background:rgba(168,216,190,.78);
+  border-left:2px dashed rgba(255,255,255,.8);border-right:2px dashed rgba(255,255,255,.8);
+}
+.notebook .nb-emoji{font-size:42px;line-height:1.1}
+.notebook .nb-name{font-family:var(--font-head);font-size:clamp(30px,4.2vw,42px);line-height:1.05;overflow-wrap:anywhere}
+.notebook .nb-count{
+  margin-top:auto;background:rgba(255,255,255,.92);border:2px solid rgba(255,255,255,.9);
+  border-radius:999px;padding:6px 16px;font-size:15px;font-weight:700;color:#6d4a35;
+  box-shadow:0 4px 10px rgba(122,72,50,.20);
+}
+/* Cover patterns */
+.pattern-gingham{ /* All of us — pink gingham */
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.48) 0 22px,transparent 22px 44px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.48) 0 22px,transparent 22px 44px);}
+.pattern-polka{ /* Piper — pink polka dots */
+  background-image:
+    radial-gradient(rgba(255,255,255,.85) 7px,transparent 7.5px),
+    radial-gradient(rgba(226,96,127,.28) 4px,transparent 4.5px);
+  background-size:44px 44px,44px 44px;background-position:0 0,22px 22px;}
+.pattern-stripes{ /* Preston — teal stripes */
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.52) 0 16px,transparent 16px 34px);}
+.pattern-cross{ /* Trevor — green crosshatch */
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.42) 0 8px,transparent 8px 24px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.42) 0 8px,transparent 8px 24px);}
+.pattern-scallop{ /* Together — peach scallops */
+  background-image:
+    radial-gradient(circle at 50% 0,rgba(255,255,255,.62) 16px,transparent 17px),
+    radial-gradient(circle at 50% 0,rgba(255,255,255,.40) 16px,transparent 17px);
+  background-size:44px 28px,44px 28px;background-position:0 0,22px 14px;}
+.pattern-stars{ /* Favorites — lavender with gold sparkle dots */
+  background-image:
+    radial-gradient(rgba(255,214,90,.95) 4px,transparent 4.5px),
+    radial-gradient(rgba(255,255,255,.85) 3px,transparent 3.5px);
+  background-size:52px 52px,38px 38px;background-position:8px 12px,24px 28px;}
+/* Legacy pattern names (kept harmless) */
 .pattern-dots{background-image:radial-gradient(rgba(255,255,255,.55) 3px,transparent 3.5px);background-size:22px 22px}
-.pattern-stripes{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 10px,transparent 10px 20px)}
 .pattern-hearts{background-image:radial-gradient(rgba(255,255,255,.5) 2px,transparent 2.5px),radial-gradient(rgba(255,255,255,.35) 2px,transparent 2.5px);background-size:26px 26px;background-position:0 0,13px 13px}
 .pattern-grid{background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:20px 20px}
+@media(max-width:700px){
+  .shelf{grid-template-columns:repeat(2,1fr);gap:48px 24px;padding:26px 22px 40px;border-width:9px}
+  .notebook{min-height:238px;padding:28px 12px 20px 38px}
+  .notebook::after{left:-30px;right:-30px;bottom:-28px}
+  .nb-label{margin-top:26px;padding:16px 8px 13px}
+  .notebook .nb-emoji{font-size:34px}
+  .notebook .nb-name{font-size:30px}
+  .nb-sticker{width:40px;height:40px;font-size:21px}
+  .sticker-2{top:66px;width:34px;height:34px;font-size:18px}
+  .sticker-3{bottom:60px;width:36px;height:36px;font-size:19px}
+}
 
 /* Lately row */
 .lately{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px}
